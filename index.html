@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ride Vision - O Mundo Como Sua Pista</title>
+    <style>
+        :root {
+            --primary: #FF4500; /* Laranja avermelhado */
+            --dark-bg: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --text-main: #ffffff;
+            --text-muted: #b0b0b0;
+            --success: #28a745;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        
+        body { background-color: var(--dark-bg); color: var(--text-main); line-height: 1.6; }
+        a { color: var(--primary); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        /* --- HEADER & HERO --- */
+        header { padding: 20px; text-align: center; border-bottom: 1px solid #333; }
+        .logo { font-size: 2rem; font-weight: 800; letter-spacing: -1px; }
+        .logo span { color: var(--primary); }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(180deg, var(--dark-bg) 0%, #1a1a1a 100%);
+        }
+
+        .hero h1 { font-size: 3rem; margin-bottom: 20px; line-height: 1.2; }
+        .hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 700px; margin: 0 auto 40px; }
+        .hero-highlight { color: var(--primary); }
+
+        .hero-img-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(255, 69, 0, 0.2);
+            border: 1px solid #333;
+        }
+        .hero-img-container img { width: 100%; display: block; }
+
+        /* --- BOTÕES --- */
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(255, 69, 0, 0.3); text-decoration: none; }
+
+        /* --- FEATURES GRID --- */
+        .section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 60px; }
+        
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+        .feature-card:hover { border-color: var(--primary); }
+        .feature-icon { font-size: 2rem; margin-bottom: 15px; color: var(--primary); }
+        .feature-card h3 { margin-bottom: 10px; }
+        .feature-card p { color: var(--text-muted); }
+
+        /* --- HARDWARE SECTION --- */
+        .hardware-section { background-color: #161616; }
+        .hardware-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+        .hardware-text { flex: 1; min-width: 300px; }
+        .hardware-visuals { 
+            flex: 1; 
+            display: flex; 
+            gap: 20px; 
+            justify-content: center; 
+            align-items: center; 
+            min-width: 300px;
+        }
+        
+        .hardware-img-box {
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            width: 200px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hardware-img-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .plus-sign { font-size: 3rem; font-weight: bold; color: var(--text-muted); }
+        
+        .spin-note {
+            font-size: 0.85rem; 
+            color: #888; 
+            margin-top: 15px; 
+            border-left: 2px solid var(--primary); 
+            padding-left: 10px;
+        }
+
+        /* --- STRAVA SECTION --- */
+        .strava-section { text-align: center; background: linear-gradient(45deg, #fc4c02 0%, #d63e00 100%); color: white; }
+        .strava-logo { max-width: 200px; margin-bottom: 20px; filter: brightness(0) invert(1); }
+        .strava-content { display: flex; flex-direction: column; align-items: center; gap: 30px; }
+        .strava-placeholder {
+            width: 100%;
+            max-width: 600px;
+            /* Removemos altura fixa, background e borda */
+            border-radius: 15px; /* Arredondamento maior */
+            overflow: hidden; /* Garante que a imagem não vaze */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3); /* Sombra elegante */
+        }
+        .strava-atividade {
+            width: 100%; /* Imagem ocupa toda a largura da caixa */
+            height: auto; /* Altura automática para não distorcer */
+            display: block; /* Remove espaços extras */
+        }
+
+        /* --- GALERIA --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        .gallery-item {
+            background: #222;
+            height: 300px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            font-weight: bold;
+            border: 1px solid #333;
+            overflow: hidden;
+        }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* --- FAQ SECTION --- */
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        
+        details {
+            background: var(--card-bg);
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            overflow: hidden;
+        }
+        
+        summary {
+            padding: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            list-style: none; /* Remove padrão */
+            position: relative;
+            transition: 0.3s;
+        }
+        
+        summary::-webkit-details-marker { display: none; } /* Remove padrão Chrome */
+        
+        summary:hover { background-color: #252525; }
+        
+        summary::after {
+            content: '+';
+            position: absolute;
+            right: 20px;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        details[open] summary::after { content: '-'; }
+        details[open] summary { border-bottom: 1px solid #333; }
+        
+        .faq-answer { padding: 20px; color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; background-color: #141414; }
+        .faq-answer ul { margin-left: 20px; margin-top: 10px; }
+        .faq-answer li { margin-bottom: 5px; }
+
+        /* --- PRICING --- */
+        .pricing-section { text-align: center; padding: 100px 20px; }
+        .price-card {
+            background: var(--card-bg);
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 50px;
+            border-radius: 20px;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 50px rgba(255, 69, 0, 0.1);
+        }
+        .old-price { text-decoration: line-through; color: var(--text-muted); font-size: 1.2rem; }
+        .new-price { font-size: 4rem; font-weight: bold; color: var(--text-main); margin: 10px 0; }
+        .new-price span { font-size: 1.5rem; color: var(--primary); }
+        .payment-methods { margin-top: 20px; font-size: 0.9rem; color: var(--text-muted); }
+
+        /* --- FOOTER --- */
+        footer { text-align: center; padding: 40px; color: var(--text-muted); font-size: 0.9rem; border-top: 1px solid #333; }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .hardware-container { flex-direction: column; text-align: center; }
+            .hardware-visuals { flex-direction: column; }
+            .gallery-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Ride<span>Vision</span></div>
+    </header>
+
+    <section class="hero">
+        <h1>Transforme qualquer treino em uma <br><span class="hero-highlight">Experiência Real</span></h1>
+        <p>Pare de pedalar olhando para a parede. Conecte sua bike, carregue seu vídeo favorito e sinta cada quilômetro com dados reais de telemetria.</p>
+        
+        <div style="margin-bottom: 40px;">
+            <a href="#comprar" class="btn">Quero Transformar Meu Treino</a>
+        </div>
+
+        <div class="hero-img-container">
+            <img src="tela.png" alt="Ride Vision Dashboard">
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Por que usar o Ride Vision?</h2>
+        <div class="grid-3">
+            <div class="feature-card">
+                <div class="feature-icon">🚴</div>
+                <h3>Realidade & Imersão</h3>
+                <p>Treine em casa como se estivesse na estrada. O vídeo roda em sincronia com o seu esforço. O mundo vira sua pista.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Dados Profissionais</h3>
+                <p>Monitore Velocidade, Cadência e Batimentos Cardíacos (BPM) em tempo real na tela do seu computador ou TV.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📺</div>
+                <h3>Conteúdo Infinito</h3>
+                <p>Reproduza arquivos locais ou integre vídeos para nunca repetir o mesmo treino. Adeus tédio.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section hardware-section">
+        <div class="hardware-container">
+            <div class="hardware-text">
+                <h2 class="section-title" style="text-align: left;">Simples. Acessível. <br>Funciona com o que você tem.</h2>
+                <p style="color: #ccc; font-size: 1.1rem; margin-bottom: 20px;">
+                    Não precisa de rolo smart de R$ 5.000. Transforme seu rolo de treino básico em um simulador completo.
+                </p>
+                <ul style="list-style: none; margin-bottom: 30px;">
+                    <li style="margin-bottom: 10px;">✅ 1 Rolo de Treino Comum (ou Spinning*)</li>
+                    <li style="margin-bottom: 10px;">✅ Sensores Bluetooth (Speed/Cadência/HR)</li>
+                    <li style="margin-bottom: 10px;">✅ Seu PC ou Notebook</li>
+                </ul>
+                <p class="spin-note">
+                    <strong>*Atenção para bikes de Spinning:</strong> O sensor de velocidade pode não funcionar com precisão devido à variação do tamanho do volante de inércia. Sensores de Cadência e Frequência Cardíaca funcionam perfeitamente.
+                </p>
+                <br>
+                <p style="font-size: 0.9rem; color: #888;">*Funciona também com Smartwatches que transmitem via Bluetooth (BLE).</p>
+            </div>
+            <div class="hardware-visuals">
+                <div class="hardware-img-box">
+                    <img src="rolo_treino.webp" alt="Rolo de Treino Comum">
+                </div>
+                <div class="plus-sign">+</div>
+                <div class="hardware-img-box">
+                    <img src="sensores_ble.png" alt="Sensores Bluetooth">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Controle Total do Seu Treino</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="conf.png" alt="Configuração Simples e Rápida">
+            </div>
+            <div class="gallery-item">
+                <img src="player.png" alt="Player de Vídeo Integrado">
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Perguntas Frequentes (FAQ)</h2>
+        <div class="faq-container">
+            
+            <details>
+                <summary>🔧 O que eu preciso para começar?</summary>
+                <div class="faq-answer">
+                    Você precisa de:
+                    <ul>
+                        <li>Uma bicicleta</li>
+                        <li>Um rolo de treino comum (não precisa ser smart trainer)</li>
+                        <li>Sensores de velocidade, cadência e frequência cardíaca compatíveis com BLE (Bluetooth Low Energy)</li>
+                        <li>Um computador com Windows</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details>
+                <summary>🚴‍♂️ Funciona com qualquer bicicleta?</summary>
+                <div class="faq-answer">
+                    Sim. O RideVision é compatível com bikes nos seguintes tamanhos de aro: 26”, 27,5”, 29” e 700c.
+                </div>
+            </details>
+
+            <details>
+                <summary>💻 Em quais sistemas operacionais funciona?</summary>
+                <div class="faq-answer">
+                    Atualmente, o RideVision está disponível somente para <strong>Windows</strong>.
+                </div>
+            </details>
+
+            <details>
+                <summary>🎥 Como faço para carregar vídeos?</summary>
+                <div class="faq-answer">
+                    No menu Mídia, clique no ícone de pasta e selecione arquivos de vídeo no formato .mp4 que estejam no seu computador.
+                </div>
+            </details>
+
+            <details>
+                <summary>🌍 Onde conseguir vídeos para pedalar?</summary>
+                <div class="faq-answer">
+                    Você pode encontrar diversos vídeos no YouTube pesquisando por "virtual bike", "virtual ride" ou "virtual cycling".<br>
+                    Para baixar, utilize sites como o <a href="https://ytdown.to/" target="_blank">ytdown.to</a>.
+                </div>
+            </details>
+
+            <details>
+                <summary>▶️ Posso usar vídeos direto do YouTube?</summary>
+                <div class="faq-answer">
+                    Sim. É possível abrir o YouTube em uma janela separada, ajustar o tamanho e encaixar no espaço do vídeo do RideVision. (Não fica perfeitamente integrado como o arquivo local, mas funciona).
+                </div>
+            </details>
+
+            <details>
+                <summary>📡 Como parear os sensores?</summary>
+                <div class="faq-answer">
+                    1. Gire o pedal para “acordar” os sensores.<br>
+                    2. Clique em Configurações > Escanear.<br>
+                    3. Selecione o sensor e clique no botão correspondente (Speed, Cadence ou Heart).<br>
+                    Nas próximas vezes, ele reconecta automaticamente.
+                </div>
+            </details>
+
+            <details>
+                <summary>⌚ Posso usar meu smartwatch?</summary>
+                <div class="faq-answer">
+                    Sim, desde que ele tenha transmissão BLE. <strong>Dica:</strong> Desligue o Bluetooth do celular durante o treino para ele não "roubar" o sinal do relógio antes do computador.
+                </div>
+            </details>
+
+            <details>
+                <summary>📏 O sistema usa km ou milhas?</summary>
+                <div class="faq-answer">
+                    Você escolhe! No menu Configurações, há opção para Sistema Métrico (km/h) ou Imperial (mph).
+                </div>
+            </details>
+
+            <details>
+                <summary>🧪 Posso testar antes de comprar?</summary>
+                <div class="faq-answer">
+                    Sim! O RideVision Pro pode ser usado gratuitamente por <strong>30 dias</strong> com todas as funcionalidades liberadas.
+                </div>
+            </details>
+
+            <details>
+                <summary>🔑 Como recebo minha licença?</summary>
+                <div class="faq-answer">
+                    A licença é vitalícia. Após a compra, envie o comprovante e seu ID de Hardware para: 
+                    <a href="mailto:comercialridevision@ridevision.com.br">comercialridevision@ridevision.com.br</a>.
+                </div>
+            </details>
+
+            <details>
+                <summary>📂 Posso exportar para o Strava?</summary>
+                <div class="faq-answer">
+                    Sim. O RideVision permite salvar suas atividades no formato <strong>.TCX</strong>, que pode ser carregado manualmente no Strava, Garmin Connect e outros.
+                </div>
+            </details>
+
+            <details>
+                <summary>🛠 O RideVision controla a resistência do rolo?</summary>
+                <div class="faq-answer">
+                    Não. O RideVision trabalha com telemetria real (leitura de sensores), mas não envia comandos para controlar a resistência de rolos Smart. Ele é focado em transformar rolos comuns em experiências visuais.
+                </div>
+            </details>
+
+        </div>
+    </section>
+
+    <section class="section strava-section">
+        <img src="strava.png" alt="Strava Logo" class="strava-logo">
+        <h2>Seu esforço registrado onde importa.</h2>
+        <p>Exportação nativa de arquivos .TCX. Terminou o treino? <br>É só carregar no Strava e compartilhar com a galera.</p>
+        <br>
+        <div class="strava-content">
+            <div class="strava-placeholder">
+                <p style="color: white; font-weight: bold;"></p>
+                <img src="atividade.png" alt="Strava Atividade" class="strava-atividade">
+            </div>
+        </div>
+    </section>
+
+    <section class="section pricing-section" id="comprar">
+        <div class="price-card">
+            <h3>Oferta de Lançamento</h3>
+            <p>Acesso Vitalício • Sem Mensalidades</p>
+            <br>
+            <p class="old-price">De R$ 159,90</p>
+            <div class="new-price"><span>R$</span> 79,90</div>
+            <br>
+            <a href="https://produto.mercadolivre.com.br/MLB-4374832757-software-simulador-ciclismo-indoor-ride-vision-vitalicio-_JM" target="_blank" class="btn" style="width: 100%; padding: 20px;">COMPRAR NO MERCADO LIVRE</a>
+            
+            <div class="payment-methods">
+                <p>Pagamento 100% Seguro pelo Mercado Livre</p>
+                <p>Envie o comprovante no chat da compra para receber sua chave.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Ride Vision Pro © 2025. Todos os direitos reservados.</p>
+        <p>Suporte: <a href="mailto:suporte@ridevision.com.br" style="color: #888;">suporte@ridevision.com.br</a></p>
+    </footer>
+
+</body>
+</html>
